@@ -7,6 +7,10 @@ on real datasets, in Databricks, with MLflow tracking.
 
 **Medium:** https://ajay-deshpande.medium.com/why-most-data-science-doesnt-answer-the-question-you-re-asking-508aad563418
 
+- PSM is inapplicable on the full CPS (AUC ≈ 1.0).
+- AIPW ($476) underperformed IPW ($1,212) against the $1,794 benchmark.
+- On the 401(k) data, six of seven methods recovered 83-93% of the $9,000 benchmark.
+
 ## Notebooks
 
 | Phase | Method | Dataset | Estimand | Status |
@@ -67,8 +71,8 @@ which is false precision from large N masking an effective sample size of
 
 **Phase 8 — DoWhy + EconML (Capstone).** The 401(k) eligibility dataset (n =
 9,915, Chernozhukov et al. 2018), with genuine overlap (AUC = 0.699). Both ATE
-and ATT estimated by seven methods. Six converge within an $874 band, ~84% of
-the $9,000 benchmark. DoWhy's backdoor regression passes all three refutation
+and ATT estimated by seven methods. Six converge within an $874 band, recover 83-93% of the $9,000 benchmark ($7,495-$8,369); the seven-method mean is $7,594 (84%). 
+DoWhy's backdoor regression passes all three refutation
 tests (placebo, random common cause, data subset) — its identification is
 correct — yet underestimates by 44% because a single linear coefficient can't
 represent the heterogeneous effects CausalForest reveals (CATE ranges from
